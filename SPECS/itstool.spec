@@ -1,16 +1,12 @@
 Name:           itstool
-Version:        2.0.4
-Release:        3%{?dist}
+Version:        2.0.6
+Release:        2%{?dist}
 Summary:        ITS-based XML translation tool
 
 Group:          Development/Tools
 License:        GPLv3+
 URL:            http://itstool.org/
 Source0:        http://files.itstool.org/itstool/%{name}-%{version}.tar.bz2
-# An issue with libxml2 is causing segfaults for packages using
-# itstool. Backported the workaround from upstream.
-# https://github.com/itstool/itstool/commit/9b84c007a73e8275ca45762f1bfa3ab7c3a852e2
-Patch0:         fix-segfaults.patch
 
 BuildArch:      noarch
 
@@ -25,7 +21,6 @@ how to separate it into PO file messages.
 
 %prep
 %setup -q
-%patch0 -p1
 
 %build
 export PYTHON=%{__python3}
@@ -42,6 +37,13 @@ make install DESTDIR=$RPM_BUILD_ROOT
 %doc %{_mandir}/man1/itstool.1.gz
 
 %changelog
+* Fri Jun 05 2020 Sundeep Anand <suanand@redhat.com> - 2.0.6-2
+- sync with Fedora package
+
+* Tue May 19 2020 Sundeep Anand <suanand@redhat.com> - 2.0.6-1
+- Update to 2.0.6 (rhbz#1836152)
+- Remove fix-segfaults.patch, as it is a part of upstream now
+
 * Sat May 09 2020 Sundeep Anand <suanand@redhat.com> - 2.0.4-3
 - rebuild for s390x (rhbz#1800548)
 
